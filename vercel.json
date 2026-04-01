@@ -1,12 +1,17 @@
 {
-  "experimentalServices": {
-    "web": {
-      "entrypoint": "apps/react-app",
-      "routePrefix": "/app"
-    },
-    "api": {
-      "entrypoint": "apps/express-app/index.js",
-      "routePrefix": "/"
+  "version": 2,
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
+  "outputDirectory": "apps/react-app/dist",
+  "functions": {
+    "api/server.js": {
+      "includeFiles": "apps/express-app/**"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/login",
+      "destination": "/apps/express-app"
+    }
+  ]
 }
