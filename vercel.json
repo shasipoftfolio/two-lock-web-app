@@ -1,21 +1,12 @@
 {
-  "version": 2,
-  "installCommand": "npm install && cd server && npm install",
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
-    "functions": {
-    "api/server.js": {
-      "includeFiles": "server/**"
-    }
-  },
-  "rewrites": [
-    {
-      "source": "/login",
-      "destination": "/api/server"
+  "experimentalServices": {
+    "web": {
+      "entrypoint": "apps/react-app",
+      "routePrefix": "/app"
     },
-    {
-      "source": "/((?!api|assets|favicon).*)",
-      "destination": "/index.html"
+    "api": {
+      "entrypoint": "apps/express-app/index.js",
+      "routePrefix": "/"
     }
-  ]
+  }
 }
